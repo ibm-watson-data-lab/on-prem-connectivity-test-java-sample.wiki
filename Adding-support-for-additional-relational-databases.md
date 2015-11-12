@@ -63,7 +63,17 @@ $ cd src/main/resources/META-INF
 ```
 
  * Save the updated configuration file.
- * Copy the appropriate JDBC driver library (e.g. postgresql-9.4-1205.jdbc41.jar) to `src\main\webapp\WEB-INF\lib`.
+ * Copy the appropriate JDBC driver library (e.g. postgresql-9.4-1205.jdbc41.jar) to `src/main/webapp/WEB-INF/lib`.
+
+```
+$ pwd
+/how/do/i/src/main/webapp/WEB-INF/lib
+
+$ ls
+...
+postgresql-9.4-1205.jdbc41.jar
+```
+
  * Build and deploy the app using the ant or maven build script
 
 ```
