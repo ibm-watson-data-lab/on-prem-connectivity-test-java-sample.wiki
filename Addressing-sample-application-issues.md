@@ -21,7 +21,7 @@ The sample application uses one or more connector definition configuration files
   * Display the Cloud Foundry console log file.
 
     ``` 
-        > cf logs on-prem-data-source-access-test --recent
+    > cf logs on-prem-data-source-access-test --recent
     ```
 
   * Locate the following entries:
@@ -35,17 +35,18 @@ The sample application uses one or more connector definition configuration files
   * Re-build and re-deploy the application.
 
 ### JDBC driver issues
-The Java application uses a JDBC driver to access relational data sources. 
+The Java application uses a JDBC driver to access relational data sources. The driver being used is defined by the _driver_ property in `src/main/resources/META-INF/rdbms_config.json`.
 
-> Unable to load the JDBC driver com.mysql.jdbc.Driver for on-premises MySQL database.
+> Unable to load the JDBC driver _driver_class_name_ for on-premises _data_source_type_ database.
 
 * Action:
-  * TODO
+  * Verify that the specified class name is correct.
+  * Verify that the appropriate driver library (JAR file) is located in `src/main/webapp/WEB-INF/lib`
 
 ### Data source connectivity issues
 A connectivity test can fail for various reasons. Verify the following:
  * Make sure the *jdbcUrl* property is set in the user-provided service. This sample application uses a JDBC driver to connect to the data source.
- * The _Secure Gateway destination configuration_ in Bluemix might be incorrect.
+ * The _Secure Gateway destination configuration_ (e.g. host name,ip address,port number) in Bluemix is correct.
  * The _Secure Gateway client_ is running in your local environment.
  * The _Secure Gateway client_ Access Control List (ACL) in your local environment allows access to the data source.
  * The firewall in your local environment is not blocking access.
