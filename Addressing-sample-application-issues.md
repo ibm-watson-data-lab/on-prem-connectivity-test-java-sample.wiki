@@ -43,6 +43,15 @@ The Java application uses a JDBC driver to access relational data sources. The d
   * Verify that the specified class name is correct.
   * Verify that the appropriate driver library (JAR file) is located in `src/main/webapp/WEB-INF/lib`
 
+> Failed to connect to on-premises DB2 database. [...] The version of the IBM Universal JDBC driver in use is not licensed for connectivity [...] To connect to this server, please obtain a licensed copy of the IBM DB2 Universal Driver for JDBC and SQLJ. 
+
+* Action:
+  * To connect to DB2 for Linux, Unix and Windows or DB2 for z/OS database servers you need to package the appropriate license JAR file (named `db2jcc[4]_license_cu.jar` and `db2jcc[4]_license_cisuz.jar`, respectively) with your application. This sample application does not include the license files.
+  * Locate the appropriate license file in your DB2 or DB2 Connect installation media. 
+  * Copy the license file into the `src/main/webapp/WEB-INF/lib` directory.
+  * Rebuild the war file by running _ant_ or _mvn_.
+  * Re-deploy the application to Bluemix.
+
 ### Data source connectivity issues
 A connectivity test can fail for various reasons. Verify the following:
  * Make sure the *jdbcUrl* property is set in the user-provided service. This sample application uses a JDBC driver to connect to the data source.
