@@ -57,7 +57,11 @@ A connectivity test can fail for various reasons. Verify the following:
  * Make sure the *jdbcUrl* property is set in the user-provided service. This sample application uses a JDBC driver to connect to the data source.
  * The _Secure Gateway destination configuration_ (e.g. host name,ip address,port number) in Bluemix is correct.
  * The _Secure Gateway client_ is running in your local environment.
- * The _Secure Gateway client_ Access Control List (ACL) in your local environment allows access to the data source.
+ * The _Secure Gateway client_ Access Control List (ACL) in your local environment allows access to the data source. A message like the following is displayed in the log file (`/var/log/securegateway/client_console.log`) or console window if access is denied: 
+
+   ```
+    Connection #x to destination nnn.nnn.nnn.nnn:pppp refused due to Access Control List
+   ```
  * The firewall in your local environment is not blocking access.
 
 
